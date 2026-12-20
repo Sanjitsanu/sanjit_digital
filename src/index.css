@@ -1,0 +1,640 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Metric-matched fallback fonts to prevent CLS / font-swap flicker */
+@font-face {
+  font-family: "Sora Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans"), sans-serif;
+  size-adjust: 105%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans"), sans-serif;
+  size-adjust: 102%;
+  ascent-override: 98%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-display: "Sora", "Sora Fallback", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Plus Jakarta Fallback", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* =========================================================
+   MULTI-COLOR THEME VARIABLES (6 THEMES VIA [data-theme])
+   ========================================================= */
+
+:root,
+[data-theme="blue"] {
+  --bg: #0B1220;
+  --bg-card: rgba(17, 28, 46, 0.88);
+  --bg-elevated: #142238;
+  --bg-nav: rgba(11, 18, 32, 0.94);
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  --border: rgba(96, 165, 250, 0.22);
+  --accent: #2563EB;
+  --accent-2: #60A5FA;
+  --accent-deep: #1D4ED8;
+  --accent-text: #60A5FA;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(37, 99, 235, 0.16);
+  --btn-bg: #2563EB;
+  --btn-bg-mid: #1D4ED8;
+  --btn-bg-end: #1E40AF;
+  --glow: rgba(37, 99, 235, 0.44);
+  --glow-soft: rgba(96, 165, 250, 0.16);
+  --btn-press-bg: #1E3A8A;
+  --status-whatsapp: #34D399;
+  --status-whatsapp-bg: rgba(16, 185, 129, 0.12);
+  --status-whatsapp-border: rgba(16, 185, 129, 0.30);
+  --status-demo: #FBBF24;
+  --status-error: #F87171;
+  --card-specular: rgba(147, 197, 253, 0.14);
+  --hero-scrim-start: rgba(11, 18, 32, 0.90);
+  --hero-scrim-mid: rgba(11, 18, 32, 0.64);
+  --card-shadow: 0 18px 42px -16px rgba(2, 6, 23, 0.72);
+}
+
+[data-theme="black"] {
+  --bg: #000000;
+  --bg-card: rgba(14, 14, 16, 0.90);
+  --bg-elevated: #161619;
+  --bg-nav: rgba(6, 6, 8, 0.95);
+  --text: #FFFFFF;
+  --muted: #A1A1AA;
+  --border: rgba(255, 255, 255, 0.18);
+  --accent: #FFFFFF;
+  --accent-2: #D4D4D8;
+  --accent-deep: #A1A1AA;
+  --accent-text: #FFFFFF;
+  --accent-fg: #09090B;
+  --accent-soft: rgba(255, 255, 255, 0.12);
+  --btn-bg: #FFFFFF;
+  --btn-bg-mid: #E4E4E7;
+  --btn-bg-end: #D4D4D8;
+  --glow: rgba(255, 255, 255, 0.28);
+  --glow-soft: rgba(255, 255, 255, 0.11);
+  --btn-press-bg: #71717A;
+  --status-whatsapp: #34D399;
+  --status-whatsapp-bg: rgba(16, 185, 129, 0.12);
+  --status-whatsapp-border: rgba(16, 185, 129, 0.30);
+  --status-demo: #FBBF24;
+  --status-error: #F87171;
+  --card-specular: rgba(255, 255, 255, 0.14);
+  --hero-scrim-start: rgba(0, 0, 0, 0.91);
+  --hero-scrim-mid: rgba(0, 0, 0, 0.66);
+  --card-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.85);
+}
+
+[data-theme="white"] {
+  --bg: #F8FAFC;
+  --bg-card: rgba(255, 255, 255, 0.93);
+  --bg-elevated: #F1F5F9;
+  --bg-nav: rgba(255, 255, 255, 0.96);
+  --text: #0F172A;
+  --muted: #475569;
+  --border: rgba(203, 213, 225, 0.88);
+  --accent: #2563EB;
+  --accent-2: #60A5FA;
+  --accent-deep: #1D4ED8;
+  --accent-text: #1D4ED8;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(37, 99, 235, 0.10);
+  --btn-bg: #2563EB;
+  --btn-bg-mid: #1D4ED8;
+  --btn-bg-end: #1E40AF;
+  --glow: rgba(37, 99, 235, 0.32);
+  --glow-soft: rgba(37, 99, 235, 0.12);
+  --btn-press-bg: #1E3A8A;
+  --status-whatsapp: #047857;
+  --status-whatsapp-bg: rgba(16, 185, 129, 0.10);
+  --status-whatsapp-border: rgba(5, 150, 105, 0.32);
+  --status-demo: #B45309;
+  --status-error: #DC2626;
+  --card-specular: rgba(255, 255, 255, 0.95);
+  --hero-scrim-start: rgba(248, 250, 252, 0.92);
+  --hero-scrim-mid: rgba(248, 250, 252, 0.72);
+  --card-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.09);
+}
+
+[data-theme="red"] {
+  --bg: #0F0709;
+  --bg-card: rgba(28, 12, 16, 0.88);
+  --bg-elevated: #281116;
+  --bg-nav: rgba(15, 7, 9, 0.95);
+  --text: #FEF2F2;
+  --muted: #CBD5E1;
+  --border: rgba(239, 68, 68, 0.25);
+  --accent: #EF4444;
+  --accent-2: #B91C1C;
+  --accent-deep: #991B1B;
+  --accent-text: #F87171;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(239, 68, 68, 0.16);
+  --btn-bg: #DC2626;
+  --btn-bg-mid: #B91C1C;
+  --btn-bg-end: #991B1B;
+  --glow: rgba(239, 68, 68, 0.45);
+  --glow-soft: rgba(239, 68, 68, 0.16);
+  --btn-press-bg: #7F1D1D;
+  --status-whatsapp: #34D399;
+  --status-whatsapp-bg: rgba(16, 185, 129, 0.12);
+  --status-whatsapp-border: rgba(16, 185, 129, 0.30);
+  --status-demo: #FBBF24;
+  --status-error: #FCD34D;
+  --card-specular: rgba(252, 165, 165, 0.14);
+  --hero-scrim-start: rgba(15, 7, 9, 0.91);
+  --hero-scrim-mid: rgba(15, 7, 9, 0.65);
+  --card-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.78);
+}
+
+[data-theme="pink"] {
+  --bg: #110710;
+  --bg-card: rgba(29, 12, 27, 0.88);
+  --bg-elevated: #2B1228;
+  --bg-nav: rgba(17, 7, 16, 0.95);
+  --text: #FDF2F8;
+  --muted: #CBD5E1;
+  --border: rgba(236, 72, 153, 0.25);
+  --accent: #EC4899;
+  --accent-2: #F9A8D4;
+  --accent-deep: #BE185D;
+  --accent-text: #F472B6;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(236, 72, 153, 0.16);
+  --btn-bg: #DB2777;
+  --btn-bg-mid: #BE185D;
+  --btn-bg-end: #9D174D;
+  --glow: rgba(236, 72, 153, 0.45);
+  --glow-soft: rgba(249, 168, 212, 0.16);
+  --btn-press-bg: #831843;
+  --status-whatsapp: #34D399;
+  --status-whatsapp-bg: rgba(16, 185, 129, 0.12);
+  --status-whatsapp-border: rgba(16, 185, 129, 0.30);
+  --status-demo: #FBBF24;
+  --status-error: #F87171;
+  --card-specular: rgba(249, 168, 212, 0.15);
+  --hero-scrim-start: rgba(17, 7, 16, 0.91);
+  --hero-scrim-mid: rgba(17, 7, 16, 0.65);
+  --card-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.78);
+}
+
+[data-theme="orange"] {
+  --bg: #110A05;
+  --bg-card: rgba(30, 17, 9, 0.88);
+  --bg-elevated: #2B190D;
+  --bg-nav: rgba(17, 10, 5, 0.95);
+  --text: #FFF7ED;
+  --muted: #CBD5E1;
+  --border: rgba(249, 115, 22, 0.25);
+  --accent: #F97316;
+  --accent-2: #FDBA74;
+  --accent-deep: #C2410C;
+  --accent-text: #FB923C;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(249, 115, 22, 0.16);
+  --btn-bg: #C2410C;
+  --btn-bg-mid: #9A3412;
+  --btn-bg-end: #7C2D12;
+  --glow: rgba(249, 115, 22, 0.45);
+  --glow-soft: rgba(253, 186, 116, 0.16);
+  --btn-press-bg: #7C2D12;
+  --status-whatsapp: #34D399;
+  --status-whatsapp-bg: rgba(16, 185, 129, 0.12);
+  --status-whatsapp-border: rgba(16, 185, 129, 0.30);
+  --status-demo: #FBBF24;
+  --status-error: #F87171;
+  --card-specular: rgba(253, 186, 116, 0.15);
+  --hero-scrim-start: rgba(17, 10, 5, 0.91);
+  --hero-scrim-mid: rgba(17, 10, 5, 0.65);
+  --card-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.78);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  /* Smooth 0.4s color-only theme transitions enabled strictly AFTER initial paint (zero layout transitions) */
+  html.theme-ready,
+  html.theme-ready body,
+  html.theme-ready .glass-surface,
+  html.theme-ready .glass-nav,
+  html.theme-ready .theme-smooth {
+    transition:
+      background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    html.theme-ready,
+    html.theme-ready body,
+    html.theme-ready .glass-surface,
+    html.theme-ready .glass-nav,
+    html.theme-ready .theme-smooth {
+      transition: none;
+    }
+  }
+}
+
+/* 3D Perspective & Theme-Aware Solid/Translucent Surfaces (Zero backdrop-filter over WebGL) */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.glass-surface {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 0 var(--card-specular), var(--card-shadow);
+}
+
+/* Safe content-visibility boost for pure below-the-fold sections (no fixed modals inside) */
+.sgd-cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+.glass-nav {
+  background-color: var(--bg-nav);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-scrim {
+  background-image: linear-gradient(
+    to right,
+    var(--hero-scrim-start) 0%,
+    var(--hero-scrim-mid) 52%,
+    transparent 100%
+  );
+}
+
+/* Zero-filter-blur ambient radial glows (replaces expensive blur-3xl over WebGL) */
+.sgd-ambient-glow-tr {
+  background: radial-gradient(
+    circle at 88% 12%,
+    var(--accent-soft) 0%,
+    transparent 56%
+  );
+}
+
+.sgd-ambient-glow-bl {
+  background: radial-gradient(
+    circle at 8% 92%,
+    var(--accent-soft) 0%,
+    transparent 52%
+  );
+}
+
+.sgd-ambient-glow-tl {
+  background: radial-gradient(
+    circle at 12% 16%,
+    var(--accent-soft) 0%,
+    transparent 54%
+  );
+}
+
+/* Compositor-friendly CSS Grid accordion collapse (avoids JS height animations) */
+.sgd-grid-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms ease;
+}
+
+.sgd-grid-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.sgd-grid-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Subtle Hero GPU entrance without initial blank FOUC */
+@keyframes sgd-hero-enter {
+  0% {
+    opacity: 0.01;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.sgd-hero-enter {
+  animation: sgd-hero-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sgd-hero-enter {
+    animation: none !important;
+  }
+
+  .sgd-grid-collapse {
+    transition: none !important;
+  }
+}
+
+.sgd-split-clip {
+  clip-path: inset(0 calc(100% - var(--split-pct, 54%)) 0 0);
+}
+
+.sgd-split-handle {
+  left: var(--split-pct, 54%);
+}
+
+.sgd-tilt-card {
+  transform: rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg))
+    translateZ(0px);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms ease,
+    background-color 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sgd-tilt-card[data-hovered="true"] {
+  will-change: transform;
+  border-color: var(--accent);
+}
+
+.sgd-tilt-glow {
+  opacity: 0;
+  transition: opacity 200ms ease;
+  background: radial-gradient(
+    360px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    var(--glow-soft),
+    transparent 68%
+  );
+}
+
+.sgd-tilt-card[data-hovered="true"] .sgd-tilt-glow {
+  opacity: 1;
+}
+
+.sgd-tilt-icon {
+  transform: translateZ(0px);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 240ms ease,
+    color 240ms ease,
+    border-color 240ms ease;
+}
+
+.sgd-tilt-card[data-hovered="true"] .sgd-tilt-icon {
+  transform: translateZ(24px);
+}
+
+.sgd-tilt-title {
+  transform: translateZ(0px);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sgd-tilt-card[data-hovered="true"] .sgd-tilt-title {
+  transform: translateZ(14px);
+}
+
+.sgd-tilt-cta {
+  transform: translateZ(0px);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sgd-tilt-card[data-hovered="true"] .sgd-tilt-cta {
+  transform: translateZ(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sgd-tilt-card,
+  .sgd-tilt-card[data-hovered="true"] .sgd-tilt-icon,
+  .sgd-tilt-card[data-hovered="true"] .sgd-tilt-title,
+  .sgd-tilt-card[data-hovered="true"] .sgd-tilt-cta {
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
+
+/* =========================================================
+   SMOOTH ANIMATED BUTTON SYSTEM (COMPOSITOR-OPTIMIZED)
+   ========================================================= */
+
+@keyframes sgd-ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.sgd-btn-ripple {
+  position: absolute;
+  left: var(--rx, 50%);
+  top: var(--ry, 50%);
+  width: var(--rsize, 180px);
+  height: var(--rsize, 180px);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+  animation: sgd-ripple-expand 520ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.sgd-btn-base {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transform: perspective(650px) translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-position 280ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 280ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 280ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 240ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sgd-btn-motion:hover:not(:disabled):not([aria-disabled="true"]) {
+  will-change: transform;
+  transform: perspective(650px) translate3d(0, -2px, 0) scale(1.025)
+    rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+}
+
+.sgd-btn-motion[data-pressed="true"]:not(:disabled):not([aria-disabled="true"]) {
+  will-change: transform;
+  transform: perspective(650px) translate3d(0, 0, 0) scale(0.97);
+  transition-duration: 100ms;
+}
+
+/* Deeper-shade press overlay: engages rapidly on click/tap and eases back smoothly over 380ms */
+.sgd-btn-press-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 380ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sgd-btn-base[data-pressed="true"] .sgd-btn-press-tint {
+  opacity: 0.44;
+  transition: opacity 85ms ease-out;
+}
+
+.sgd-btn-primary {
+  background-image: linear-gradient(
+    115deg,
+    var(--btn-bg) 0%,
+    var(--btn-bg-mid) 50%,
+    var(--btn-bg-end) 100%
+  );
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  color: var(--accent-fg);
+  box-shadow: 0 6px 20px -6px var(--glow);
+}
+
+.sgd-btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-position: 100% 50%;
+}
+
+.sgd-btn-whatsapp {
+  background-image: linear-gradient(
+    115deg,
+    #15803D 0%,
+    #166534 50%,
+    #047857 100%
+  );
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px -6px rgba(21, 128, 61, 0.45);
+}
+
+.sgd-btn-whatsapp:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-position: 100% 50%;
+}
+
+.sgd-btn-outline {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.sgd-btn-outline:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.sgd-btn-outline-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    120deg,
+    var(--btn-bg) 0%,
+    var(--btn-bg-mid) 100%
+  );
+  clip-path: circle(0% at var(--origin-x, 50%) var(--origin-y, 50%));
+  transition: clip-path 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sgd-btn-outline:hover:not(:disabled):not([aria-disabled="true"]) .sgd-btn-outline-fill {
+  clip-path: circle(150% at var(--origin-x, 50%) var(--origin-y, 50%));
+}
+
+.sgd-btn-ghost {
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+}
+
+.sgd-btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--accent-soft);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.sgd-btn-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 76%
+  );
+  transform: translate3d(-135%, 0, 0);
+  transition: transform 480ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sgd-btn-base:hover:not(:disabled):not([aria-disabled="true"]) .sgd-btn-shine {
+  will-change: transform;
+  transform: translate3d(135%, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sgd-btn-motion:hover:not(:disabled):not([aria-disabled="true"]),
+  .sgd-btn-motion[data-pressed="true"]:not(:disabled):not([aria-disabled="true"]) {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .sgd-btn-shine,
+  .sgd-btn-ripple {
+    display: none !important;
+  }
+
+  .sgd-btn-outline-fill {
+    clip-path: none !important;
+    opacity: 0;
+    transition: opacity 200ms ease !important;
+  }
+
+  .sgd-btn-outline:hover:not(:disabled):not([aria-disabled="true"]) .sgd-btn-outline-fill {
+    opacity: 1;
+  }
+}

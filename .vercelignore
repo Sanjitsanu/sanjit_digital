@@ -1,0 +1,6 @@
+node_modules
+dist
+.aistudio
+.git
+*.log
+public/assets/aistudio/Screenshot_*.png

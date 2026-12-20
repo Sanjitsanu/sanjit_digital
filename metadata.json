@@ -1,0 +1,6 @@
+{
+  "name": "Smart Global Digital",
+  "description": "Smart Global Digital is a Digital Marketing, Creative Design, and Technology Agency offering Meta Ads, Google Ads, Video Editing, Graphic Design, Website Development, App Development, and Social Media Marketing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
